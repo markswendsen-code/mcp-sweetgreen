@@ -1,0 +1,45 @@
+{
+  "mcpName": "io.github.markswendsen-code/mcp-sweetgreen",
+  "displayName": "Sweetgreen",
+  "description": "MCP server for ordering Sweetgreen salads and bowls via browser automation",
+  "version": "0.1.0",
+  "vendor": "Strider Labs",
+  "homepage": "https://github.com/markswendsen-code/mcp-sweetgreen",
+  "icon": "https://www.sweetgreen.com/favicon.ico",
+  "categories": ["food", "ordering", "restaurant", "healthy"],
+  "tools": [
+    {
+      "name": "search_locations",
+      "description": "Search for Sweetgreen restaurant locations near an address or zip code"
+    },
+    {
+      "name": "get_menu",
+      "description": "Get the full menu for a specific Sweetgreen location"
+    },
+    {
+      "name": "create_order",
+      "description": "Start a new order at a specific Sweetgreen location"
+    },
+    {
+      "name": "add_to_order",
+      "description": "Add an item to the current order with customizations"
+    },
+    {
+      "name": "checkout",
+      "description": "Complete and submit the current order"
+    },
+    {
+      "name": "get_rewards",
+      "description": "Get current Sweetgreen rewards balance and available offers"
+    },
+    {
+      "name": "get_past_orders",
+      "description": "Retrieve past order history from your Sweetgreen account"
+    }
+  ],
+  "runtime": {
+    "type": "node",
+    "command": "node",
+    "args": ["dist/index.js"]
+  }
+}
