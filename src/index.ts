@@ -174,10 +174,15 @@ const tools: Tool[] = [
   {
     name: "checkout",
     description:
-      "Complete and submit the current Sweetgreen order. Requires saved payment method in your account.",
+      "Place and pay for the current Sweetgreen order. This charges money and is irreversible. Requires a saved payment method in your account. Returns a preview unless confirm=true; with confirm=true it actually places the order and reports the real order ID, or fails loudly if none is found.",
     inputSchema: {
       type: "object",
       properties: {
+        confirm: {
+          type: "boolean",
+          description:
+            "Must be set to true to actually place the order and pay. When false or omitted, returns a preview and does NOT place the order or interact with the checkout page.",
+        },
         promo_code: {
           type: "string",
           description: "Optional promo or discount code to apply before checkout",
@@ -410,7 +415,25 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case "checkout": {
-        const { promo_code } = args as { promo_code?: string };
+        const { confirm, promo_code } = args as {
+          confirm?: boolean;
+          promo_code?: string;
+        };
+        // CONFIRM GATE: short-circuit BEFORE any browser interaction / mutation.
+        // Do NOT launch the browser here \u2014 use view_cart separately to preview the cart.
+        if (confirm !== true) {
+          return {
+            content: [
+              {
+                type: "text",
+                text:
+                  "PREVIEW ONLY \u2014 no order was placed and no browser action was taken. Calling checkout will place your current Sweetgreen cart as a real, paid order using your saved payment method." +
+                  (promo_code ? ` Promo code to apply: ${promo_code}.` : "") +
+                  " Use view_cart to review items first. To actually place the order, call checkout again with confirm=true.",
+              },
+            ],
+          };
+        }
         const result = await checkoutOrder(promo_code);
         return {
           content: [{ type: "text", text: result.message }],

@@ -1,6 +1,6 @@
 {
   "name": "@striderlabs/mcp-sweetgreen",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server connector for Sweetgreen restaurant ordering using Playwright browser automation",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

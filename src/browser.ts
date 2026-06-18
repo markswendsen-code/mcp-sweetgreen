@@ -943,12 +943,23 @@ export async function checkoutOrder(
       // Save cookies after successful order
       await saveCookies(context);
 
+      // Only report success if a REAL order ID was found. Never fabricate one.
+      if (!orderId) {
+        return {
+          success: false,
+          total,
+          estimatedPickupTime,
+          message:
+            "The checkout page looked like a confirmation, but no real order ID could be read. The order may or may not have been placed \u2014 do NOT assume success; verify in the Sweetgreen app or website before re-trying.",
+        };
+      }
+
       return {
         success: true,
         orderId,
         total,
         estimatedPickupTime,
-        message: `Order placed successfully!${orderId ? ` Order ID: ${orderId}` : ""}${estimatedPickupTime ? ` Estimated pickup: ${estimatedPickupTime}` : ""}`,
+        message: `Order placed successfully! Order ID: ${orderId}${estimatedPickupTime ? ` Estimated pickup: ${estimatedPickupTime}` : ""}`,
       };
     }
 
